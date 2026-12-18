@@ -2398,8 +2398,9 @@ class Query {
 		}
 
 		if ( $isNew ) {
-			// MW 1.46+: join linktarget via il_target_id
-			$this->queryBuilder->join( 'linktarget', $ltAlias, [
+			// MW 1.46+: add linktarget via il_target_id (implicit join)
+			$this->queryBuilder->table( 'linktarget', $ltAlias );
+			$this->queryBuilder->where( [
 				"$ilAlias.il_target_id = $ltAlias.lt_id",
 				"$ltAlias.lt_namespace" => NS_FILE,
 			] );
